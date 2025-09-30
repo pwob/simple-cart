@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
-
-import { EditScreenInfo } from './EditScreenInfo';
+import { ItemList } from './ItemList';
+import { CartModalContext } from '../contexts/Cart.context';
+import { useState } from 'react';
 
 type ScreenContentProps = {
   title: string;
@@ -9,17 +10,18 @@ type ScreenContentProps = {
 };
 
 export const ScreenContent = ({ title, path, children }: ScreenContentProps) => {
+  const [modalVisible, setModalVisible] = useState(false);
+
   return (
-    <View className={styles.container}>
+    <CartModalContext value={{ modalVisible, setModalVisible }}>
       <Text className={styles.title}>{title}</Text>
       <View className={styles.separator} />
-      <EditScreenInfo path={path} />
+      <ItemList />
       {children}
-    </View>
+    </CartModalContext>
   );
 };
 const styles = {
-  container: `items-center flex-1 justify-center`,
   separator: `h-[1px] my-7 w-4/5 bg-gray-200`,
   title: `text-xl font-bold`,
 };
